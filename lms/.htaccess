@@ -1,0 +1,22 @@
+# ── .htaccess ─────────────────────────────────────────────────
+Options -Indexes
+RewriteEngine On
+
+# Block direct access to sensitive folders
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^config/   - [F,L]
+
+# Custom 404
+ErrorDocument 404 /lms/404.php
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP settings (development — disable display_errors in production)
+php_flag  display_errors On
+php_value error_reporting 32767
+php_value session.cookie_httponly 1

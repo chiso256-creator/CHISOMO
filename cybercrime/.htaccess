@@ -1,0 +1,35 @@
+# CyberShield Malawi - Apache Configuration
+# =============================================
+
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(log|sql|bak|config|env|sh)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect config file
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Allow access to uploads directory
+<Directory "uploads/evidence">
+    Options -ExecCGI
+    AddHandler cgi-script .php .php3 .php4 .php5 .phtml .pl .py .jsp .asp .htm .shtml .sh .cgi
+    Options None
+</Directory>
+
+# Error pages
+ErrorDocument 403 /cybercrime/index.php
+ErrorDocument 404 /cybercrime/index.php
+
+# PHP settings
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value max_execution_time 60
+    php_value memory_limit 128M
+</IfModule>
